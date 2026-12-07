@@ -157,7 +157,8 @@ export const Block = ({ checkoutExtensionData, extension }) => {
             postcode: destination.postcode
         }).init(pickupList);
     }, [
-        pickupOptions
+        pickupOptions,
+        selectedRateHavePickups
     ]);
 
     /* Save selected pickup point and show error message if not selected */
