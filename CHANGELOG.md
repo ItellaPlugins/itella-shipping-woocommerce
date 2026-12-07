@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.7.9] - 2026-12-07
 ### Fixed
 - fixed "Shipping information" block losing its formatting in plain text emails
 - fixed an error in the block-based Checkout page which prevented parcel lockers from being displayed when outdoor parcel lockers are excluded in the settings
