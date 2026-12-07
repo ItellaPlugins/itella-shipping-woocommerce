@@ -31,23 +31,18 @@ export const filterLocations = ( locationsJson ) => {
         return locations;
     }
 
-    let i = locations.length;
-    while ( i-- ) {
-        if ( ! Object.hasOwn(locations[i], 'capabilities') ) {
-            continue;
-        }
-        for ( let j = 0; j < locations[i].capabilities.length; j++ ) {
-            if ( pluginData.locations_filter.exclude_outdoors == 'yes'
-                && locations[i].capabilities[j].name == 'outdoors'
-                && locations[i].capabilities[j].value == 'OUTDOORS'
-            ) {
-                locations.splice(i, 1);
-                break;
-            }
-        }
+    if ( pluginData.locations_filter.exclude_outdoors != 'yes' ) {
+        return locations;
     }
 
-    return locations;
+    return locations.filter((location) => {
+        if ( ! location || ! Array.isArray(location.capabilities) ) {
+            return true;
+        }
+        return ! location.capabilities.some((capability) =>
+            capability?.name == 'outdoors' && capability?.value == 'OUTDOORS'
+        );
+    });
 };
 
 export const getLocationInfo = ( location ) => {
